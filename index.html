@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 CIPHERX</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:system-ui;background:#0a0a0f;color:#fff;padding:15px}
+        .container{max-width:800px;margin:0 auto}
+        h1{text-align:center;font-size:2.5rem;background:linear-gradient(45deg,#00f3ff,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:20px 0}
+        .box{background:rgba(255,255,255,0.05);border-radius:15px;padding:20px;margin:15px 0;border:1px solid rgba(255,255,255,0.1)}
+        h3{color:#00f3ff;margin-bottom:10px}
+        textarea{width:100%;min-height:100px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:12px;color:#fff;font-size:1rem;margin-bottom:10px}
+        .output{min-height:60px;background:rgba(0,0,0,0.3);border:1px solid #ff00ff;border-radius:10px;padding:12px;color:#ff00ff;font-family:monospace;word-wrap:break-word;margin-bottom:10px}
+        button{width:100%;padding:12px;margin:5px 0;border:none;border-radius:8px;font-size:1rem;font-weight:bold;cursor:pointer}
+        .btn-main{background:linear-gradient(45deg,#00f3ff,#ff00ff);color:#fff}
+        .btn-sec{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2)}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        .footer{text-align:center;margin-top:30px;color:rgba(255,255,255,0.5);font-size:0.9rem}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 CIPHERX</h1>
+        
+        <div class="box">
+            <h3>📝 Your Message</h3>
+            <textarea id="in" placeholder="Type here..."></textarea>
+            <button class="btn-main" onclick="enc()">🔒 ENCRYPT</button>
+        </div>
+        
+        <div class="box">
+            <h3>🔒 Encrypted</h3>
+            <div class="output" id="out">Result here...</div>
+            <div class="grid">
+                <button class="btn-sec" onclick="cpy()">📋 Copy</button>
+                <button class="btn-sec" onclick="shr()">📤 Share</button>
+                <button class="btn-sec" onclick="dl()">💾 Save</button>
+                <button class="btn-sec" onclick="clr()">🗑️ Clear</button>
+            </div>
+        </div>
+        
+        <div class="footer">CIPHERX - Free Cipher Tool</div>
+    </div>
+
+    <script>
+        const map={'A':'Z','B':'Y','C':'X','D':'W','E':'V','F':'U','G':'T','H':'S','I':'R','J':'Q','K':'P','L':'O','M':'N','N':'M','O':'L','P':'K','Q':'J','R':'I','S':'H','T':'G','U':'F','V':'E','W':'D','X':'C','Y':'B','Z':'A','a':'z','b':'y','c':'x','d':'w','e':'v','f':'u','g':'t','h':'s','i':'r','j':'q','k':'p','l':'o','m':'n','n':'m','o':'l','p':'k','q':'j','r':'i','s':'h','t':'g','u':'f','v':'e','w':'d','x':'c','y':'b','z':'a'};
+        
+        function enc(){
+            let t=document.getElementById('in').value,r='';
+            for(let c of t)r+=map[c]||c;
+            document.getElementById('out').textContent=r;
+        }
+        
+        function cpy(){
+            let t=document.getElementById('out').textContent;
+            if(!t.includes('here')){navigator.clipboard.writeText(t);alert('Copied!')}
+        }
+        
+        function shr(){
+            let t=document.getElementById('out').textContent;
+            if(navigator.share)navigator.share({text:t});else window.open('https://wa.me/?text='+encodeURIComponent(t));
+        }
+        
+        function dl(){
+            let t=document.getElementById('out').textContent,i=document.getElementById('in').value;
+            if(!t.includes('here')){
+                let b=new Blob([`CIPHERX\n\n${t}\n\nOriginal: ${i}`],{type:'text/plain'});
+                let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cipherx.txt';a.click();
+            }
+        }
+        
+        function clr(){
+            document.getElementById('in').value='';
+            document.getElementById('out').textContent='Result here...';
+        }
+    </script>
+</body>
+</html>
